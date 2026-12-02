@@ -19,7 +19,7 @@ Strumento usato: Claude Code.
 
 ## Sessione 3 — 18 novembre 2026
 
-- **Che cosa ho chiesto:** un moodboard, il carattere Instrument Serif per i titoli da Google Fonts, i colori #264653 e #2A9D8F, il menu in colonna sul telefono, l'intestazione sticky, titoli più grandi, il nome «Segnale» in corsivo.
+- **Che cosa ho chiesto:** una moodboard, il carattere Instrument Serif per i titoli da Google Fonts, i colori #264653 e #2A9D8F, il menu in colonna sul telefono, l'intestazione sticky, titoli più grandi, il nome «Segnale» in corsivo.
 - **Che cosa ho scartato:** il moodboard in PDF generato dall'AI: l'ho fatto annullare e ho realizzato il mio, poi salvato in `progettazione/moodboard.pdf`.
 - **Che cosa ho usato o modificato:** il collegamento a Google Fonts (poi esteso al corsivo), #264653 come colore principale e #2A9D8F solo per elementi grafici, l'intestazione sticky resa più compatta sul telefono.
 - **Come ho verificato:** ho controllato i contrasti, l'intestazione sticky durante lo scorrimento a larghezza di telefono e di computer e, dopo la pubblicazione, il sito pubblico, compreso il caricamento dei font nel pannello Network.
@@ -31,4 +31,12 @@ Strumento usato: Claude Code.
 - **Che cosa ho usato:** i dati presi dalle pagine del sito, la scheda dati, `js/programma.js` (schede costruite dai JSON, messaggi di caricamento, nessun evento ed errore, «Sede da definire») e `js/meteo.js`.
 - **Che cosa ho modificato:** ho riportato il menu in riga a tutte le larghezze, perché la colonna sul telefono peggiorava la visualizzazione.
 - **Come ho verificato:** con Live Preview ho fatto le cinque prove richieste, ripristinando ogni volta i file: nome di una sede cambiato, eventi vuoti, `sedi.json` rinominato, `sede_id` inesistente, `temperatura_2m` nell'indirizzo del meteo. Poi ho controllato il resto del sito a larghezza di telefono e di computer.
-- **Problemi e soluzioni:** con il doppio clic `fetch` non funziona, serve Live Preview; nel test di errore del meteo comparivano riquadri vuoti perché `display: grid` scavalcava `hidden`, corretto con una regola CSS.
+- **Problemi e soluzioni:** con il doppio clic `fetch` non funziona, serve Live Preview; nel test di errore del meteo comparivano riquadri vuoti perché `display: grid` scavalcava `hidden`, corretto con una regola CSS. Dopo il push, su GitHub Pages il meteo compariva senza stile: il browser usava ancora il vecchio `style.css` dalla cache. Risolto ricaricando con Cmd+Shift+R.
+
+## Sessione 5 — 2 dicembre 2026
+
+- **Che cosa ho chiesto:** convertire i due JSON in CSV, far leggere al Programma i CSV con Papa Parse e poi i CSV pubblicati da un foglio Google; aggiungere al foglio la scheda `notizie` con `IMPORTFEED` del feed di ANSA Piemonte e nella Home una sezione «Notizie da Torino»; aggiornare `dati/SCHEMA.md`.
+- **Che cosa ho usato:** Papa Parse 5.4.1 da CDN, `js/programma.js` adattato ai CSV, il nuovo `js/notizie.js` (al massimo cinque notizie, data in italiano, titolo collegato all'articolo, citazione della fonte, messaggio d'errore), la scheda dati aggiornata.
+- **Che cosa ho modificato o scartato:** i CSV locali in `dati/` sono stati il primo passo e poi sono stati sostituiti dal foglio pubblicato; JSON e CSV restano nella cartella solo come copia.
+- **Come ho verificato:** con Live Preview ho fatto le prove richieste, ripristinando ogni volta foglio e file: nome di una sede cambiato nel foglio, `sede_id` inesistente, righe degli eventi tagliate lasciando i nomi dei campi, una lettera cambiata nell'indirizzo CSV degli eventi e in quello delle notizie. Poi ho controllato le tre pagine a larghezza di telefono e di computer, meteo compreso.
+- **Problemi e soluzioni:** nel CSV ogni valore è testo, quindi `sede_id` e `id` si confrontano come testo; la data del feed arriva in inglese («Tue, 1 Dec 2026 22:14:49 +0100») e va convertita; le notizie si aggiornano con qualche ora di ritardo, perché Google rilegge il feed periodicamente. Dopo aver pubblicato la scheda `notizie`, eventi e sedi non erano più leggibili e il Programma mostrava il messaggio d'errore: pubblicando una sola scheda si sostituisce la pubblicazione precedente. Soluzione: pubblicare l'intero documento.
