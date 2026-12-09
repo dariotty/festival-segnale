@@ -93,7 +93,14 @@ function creaSchedaSede(sede, eventiSede) {
 
 // Swiper si avvia solo dopo che le fotografie sono nella pagina:
 // se partisse prima, conterebbe zero fotografie e la galleria resterebbe vuota.
+// Se Swiper non arriva dal CDN, le fotografie restano visibili una sotto l'altra
+// e si nascondono i pulsanti, che non funzionerebbero.
 function avviaGalleria() {
+  if (typeof Swiper === "undefined") {
+    console.error("Swiper non caricato: la galleria resta senza scorrimento.");
+    document.querySelector(".galleria-controlli").hidden = true;
+    return;
+  }
   new Swiper(".galleria-luoghi", {
     slidesPerView: 1,
     spaceBetween: 16,

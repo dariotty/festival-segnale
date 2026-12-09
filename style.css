@@ -391,6 +391,11 @@ h3 {
   margin-top: 1rem;
 }
 
+/* Senza questa regola display: flex scavalcherebbe l'attributo hidden. */
+.galleria-controlli[hidden] {
+  display: none;
+}
+
 .galleria-bottone {
   padding: 0.75rem 1.25rem;
   border: 0;
