@@ -359,6 +359,32 @@ h3 {
   font-size: 0.875rem;
 }
 
+/* Eventi ospitati da ciascuna sede (Info e luoghi) */
+.event-body h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.eventi-sede {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eventi-sede li + li {
+  margin-top: 0.5rem;
+}
+
+.eventi-sede-quando {
+  display: block;
+  color: #46564b;
+  font-size: 0.875rem;
+}
+
+.galleria .fonte-dati {
+  margin-top: 1rem;
+}
+
 .galleria-controlli {
   display: flex;
   gap: 1rem;
